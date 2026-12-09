@@ -1,0 +1,109 @@
+@if (isOpen()) {
+  <div
+    (click)="closeSidebar.emit()"
+    class="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-xs lg:hidden"
+    aria-hidden="true"
+  ></div>
+}
+
+<aside
+  [class.translate-x-0]="isOpen()"
+  [class.-translate-x-full]="!isOpen()"
+  class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-slate-900 text-slate-100 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
+>
+  <div class="flex h-16 items-center justify-between border-b border-slate-800 px-5 lg:hidden">
+    <span class="text-sm font-semibold tracking-wide text-white uppercase">Menu</span>
+    <button
+      type="button"
+      (click)="closeSidebar.emit()"
+      aria-label="Fechar menu lateral"
+      class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex-1 space-y-5 p-4" aria-label="Navegação principal">
+    <div class="space-y-1.5">
+      <p class="px-3 pb-1 text-xs font-semibold tracking-wider text-slate-400 uppercase">Navegação</p>
+
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-indigo-600 text-white shadow-xs"
+          #rla="routerLinkActive"
+          (click)="closeSidebar.emit()"
+          class="flex w-full flex-col rounded-lg px-3 py-2.5 text-left transition-colors"
+          [class.text-slate-300]="!rla.isActive"
+          [class.hover:bg-slate-800]="!rla.isActive"
+          [class.hover:text-white]="!rla.isActive"
+        >
+          <span class="text-sm font-medium">{{ item.label }}</span>
+          <span
+            class="text-xs"
+            [class]="rla.isActive ? 'text-indigo-100' : 'text-slate-400'"
+          >
+            {{ item.description }}
+          </span>
+        </a>
+      }
+    </div>
+
+    <div class="space-y-1.5 border-t border-slate-800 pt-4">
+      <p class="px-3 pb-1 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+        Administração
+      </p>
+
+      @for (item of adminItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-indigo-600 text-white shadow-xs"
+          #rlaAdmin="routerLinkActive"
+          (click)="closeSidebar.emit()"
+          class="flex w-full flex-col rounded-lg px-3 py-2.5 text-left transition-colors"
+          [class.text-slate-300]="!rlaAdmin.isActive"
+          [class.hover:bg-slate-800]="!rlaAdmin.isActive"
+          [class.hover:text-white]="!rlaAdmin.isActive"
+        >
+          <span class="text-sm font-medium">{{ item.label }}</span>
+          <span
+            class="text-xs"
+            [class]="rlaAdmin.isActive ? 'text-indigo-100' : 'text-slate-400'"
+          >
+            {{ item.description }}
+          </span>
+        </a>
+      }
+
+      @if (!isAuthenticated()) {
+        <a
+          routerLink="/admin/login"
+          routerLinkActive="bg-indigo-600 text-white shadow-xs"
+          #rlaLogin="routerLinkActive"
+          (click)="closeSidebar.emit()"
+          class="flex w-full flex-col rounded-lg px-3 py-2.5 text-left transition-colors"
+          [class.text-slate-300]="!rlaLogin.isActive"
+          [class.hover:bg-slate-800]="!rlaLogin.isActive"
+          [class.hover:text-white]="!rlaLogin.isActive"
+        >
+          <span class="text-sm font-medium">Login Admin</span>
+          <span
+            class="text-xs"
+            [class]="rlaLogin.isActive ? 'text-indigo-100' : 'text-slate-400'"
+          >
+            Autenticar administrador
+          </span>
+        </a>
+      }
+    </div>
+  </nav>
+
+  <div class="border-t border-slate-800 p-4">
+    <div class="rounded-lg bg-slate-800/80 p-3 text-xs text-slate-300">
+      <p class="font-semibold text-white">Angular 19 + DataTables</p>
+      <p class="mt-0.5 text-slate-400">Estilizado com Tailwind CSS v4</p>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,15 @@
+<div class="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+  <app-header [title]="title" (toggleSidebar)="toggleSidebar()" />
+
+  <div class="flex flex-1">
+    <app-sidebar
+      [isOpen]="sidebarOpen()"
+      (closeSidebar)="closeSidebar()"
+    />
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <app-body class="flex flex-1 flex-col" />
+      <app-footer />
+    </div>
+  </div>
+</div>
